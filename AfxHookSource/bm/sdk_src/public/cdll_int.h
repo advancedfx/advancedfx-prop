@@ -258,7 +258,7 @@ public:
 	virtual int					GetPlayerForUserID(int userID) = 0;
 
 	// Retrieves text message system information for the specified message by name
-	virtual client_textmessage_t *TextMessageGet(const char *pName) = 0;
+	virtual client_textmessage_t *TextMessageGet(const char *pName) = 0; //:010
 
 	// Returns true if the console is visible
 	virtual bool				Con_IsVisible(void) = 0;
@@ -286,7 +286,7 @@ public:
 	// Copy current view orientation into va
 	virtual void				GetViewAngles(QAngle& va) = 0;
 	// Set current view orientation from va
-	virtual void				SetViewAngles(QAngle& va) = 0;
+	virtual void				SetViewAngles(QAngle& va) = 0; //:020
 
 	// Retrieve the current game's maxclients setting
 	virtual int					GetMaxClients(void) = 0;
@@ -294,6 +294,8 @@ public:
 	// Given the string pBinding which may be bound to a key, 
 	//  returns the string name of the key to which this string is bound. Returns NULL if no such binding exists
 	virtual	const char			*Key_LookupBinding(const char *pBinding) = 0;
+
+	virtual	void				_UNKNOWN_Key_LookupBindingEx(char *param_1,char *param_2,int param_3) = 0;
 
 	// Given the name of the key "mouse1", "e", "tab", etc., return the string it is bound to "+jump", "impulse 50", etc.
 	virtual const char			*_TODO_Key_BindingForKey() = 0;// ButtonCode_t &code) = 0;
@@ -311,7 +313,7 @@ public:
 	
 	// Prints the formatted string to the notification area of the screen ( down the right hand edge
 	//  numbered lines starting at position 0
-	virtual void				Con_NPrintf(int pos, const char *fmt, ...) = 0;
+	virtual void				Con_NPrintf(int pos, const char *fmt, ...) = 0; //:030
 	// Similar to Con_NPrintf, but allows specifying custom text color and duration information
 	virtual void				Con_NXPrintf(const struct con_nprint_s *info, const char *fmt, ...) = 0;
 
@@ -342,7 +344,8 @@ public:
 	// Get mod-specified lump version id for the specified game data lump
 	virtual int					GameLumpVersion(int lumpId) const = 0;
 	// Get the raw size of the specified game data lump.
-	virtual int					GameLumpSize(int lumpId) const = 0;
+	virtual int					GameLumpSize(int lumpId) const = 0; //:040
+
 	// Loads a game lump off disk, writing the data into the buffer pointed to bye pBuffer
 	// Returns false if the data can't be read or the destination buffer is too small
 	virtual bool				LoadGameLump(int lumpId, void* pBuffer, int size) = 0;
@@ -377,9 +380,12 @@ public:
 
 	// Get the name of the current map
 	virtual void GetChapterName(char *pchBuff, int iMaxLength) = 0;
+
 	virtual char const	*GetLevelName(void) = 0;
 	
-#if !defined( SOURCESDK_BM_NO_VOICE )
+	virtual char const	*GetLevelNameShort(void) = 0; //:053
+
+	#if !defined( SOURCESDK_BM_NO_VOICE )
 	// Obtain access to the voice tweaking API
 	virtual struct IVoiceTweak_s *GetVoiceTweakAPI(void) = 0;
 #endif
@@ -387,9 +393,7 @@ public:
 	virtual void _UNKNOWN_055(void) = 0;
 	virtual void _UNKNOWN_056(void) = 0;
 	virtual void _UNKNOWN_057(void) = 0;
-	virtual void _UNKNOWN_058(void) = 0;
-	virtual void _UNKNOWN_059(void) = 0;
-
+	
 	// This tells the engine to fire any events (temp entity messages) that it has queued up this frame. 
 	// It should only be called once per frame.
 	virtual void		FireEvents() = 0;
@@ -398,7 +402,7 @@ public:
 	virtual int			GetLeavesArea(unsigned short *pLeaves, int nLeaves) = 0;
 
 	// Returns true if the box touches the specified area's frustum.
-	virtual bool		DoesBoxTouchAreaFrustum(const Vector &mins, const Vector &maxs, int iArea) = 0;
+	virtual bool		DoesBoxTouchAreaFrustum(const Vector &mins, const Vector &maxs, int iArea) = 0; //:060
 
 	// Sets the hearing origin (i.e., the origin and orientation of the listener so that the sound system can spatialize 
 	//  sound appropriately ).
@@ -419,7 +423,7 @@ public:
 	virtual void		ComputeLighting(const Vector& pt, const Vector* pNormal, bool bClamp, Vector& color, Vector *pBoxColors = SOURCESDK_NULL) = 0;
 
 	// Activates/deactivates an occluder...
-	virtual void		ActivateOccluder(int nOccluderIndex, bool bActive) = 0;
+	virtual void		ActivateOccluder(int nOccluderIndex, bool bActive) = 0; //:070
 	virtual bool		IsOccluded(const Vector &vecAbsMins, const Vector &vecAbsMaxs) = 0;
 
 	// The save restore system allocates memory from a shared memory pool, use this allocator to allocate/free saverestore 
@@ -440,7 +444,7 @@ public:
 	// Determine whether the client is playing back or recording a demo
 	virtual bool		IsPlayingDemo(void) = 0;
 	virtual bool		IsRecordingDemo(void) = 0;
-	virtual bool		IsPlayingTimeDemo(void) = 0;	
+	virtual bool		IsPlayingTimeDemo(void) = 0; //:080
 	virtual int			GetDemoRecordingTick(void) = 0;
 	virtual int			GetDemoPlaybackTick(void) = 0;
 	virtual int			GetDemoPlaybackStartTick(void) = 0;
@@ -459,7 +463,9 @@ public:
 	// is this level loaded as just the background to the main menu? (active, but unplayable)
 	virtual bool		IsLevelMainMenuBackground(void) = 0;
 	// returns the name of the background level
-	virtual void		GetMainMenuBackgroundName(char *dest, int destlen) = 0;
+	virtual void		GetMainMenuBackgroundName(char *dest, int destlen) = 0; //:090
+
+	virtual void		_UNKOWN_091_Get(void *param_1,void *param_2) = 0;
 
 	// Occlusion system control
 	virtual void		SetOcclusionParameters(const OcclusionParams_t &params) = 0;
@@ -479,6 +485,9 @@ public:
 //	virtual void _UNKNOWN_100(void) = 0;
 
 	// current screen aspect ratio (eg. 4.0f/3.0f, 16.0f/9.0f)
+	/**
+	  * Possibly wrong signature.
+	  */
 	virtual float		GetScreenAspectRatio(int viewportWidth, int viewportHeight) = 0;
 
 	// allow the game UI to login a user
@@ -486,7 +495,7 @@ public:
 	virtual bool		REMOVED_SteamProcessCall(bool & finished) = 0;
 
 	// allow other modules to know about engine versioning (one use is a proxy for network compatability)
-	virtual unsigned int	GetEngineBuildNumber() = 0; // engines build
+	virtual unsigned int	GetEngineBuildNumber() = 0; // engines build //:100
 	virtual const char *	GetProductVersionString() = 0; // mods version number (steam.inf)
 
 	// Communicates to the color correction editor that it's time to grab the pre-color corrected frame
@@ -501,9 +510,9 @@ public:
 	// Note: this is NOT checked against the FCVAR_CLIENTCMD_CAN_EXECUTE vars.
 	virtual void			ExecuteClientCmd(const char *szCmdString) = 0;
 
-	virtual void			_UNKNOWN_108() = 0;
-	virtual void			_UNKNOWN_109() = 0;
-	virtual void			_UNKNOWN_110() = 0;
+	virtual void			_UNKNOWN_105() = 0;
+	virtual void			_UNKNOWN_106() = 0;
+	virtual void			_UNKNOWN_107() = 0;
 
 	// returns if the loaded map was processed with HDR info. This will be set regardless
 	// of what HDR mode the player is in.
