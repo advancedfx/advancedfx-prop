@@ -35,6 +35,41 @@ public:
     virtual void _Unknown_010(void) = 0;
     virtual bool IsPlayingDemo(void) = 0; //:011
     virtual bool IsDemoPaused(void) = 0; //:012
+    virtual void _Unknown_013(void) = 0;
+    virtual void _Unknown_014(void) = 0;
+    virtual void _Unknown_015(void) = 0;
+    virtual void _Unknown_016(void) = 0;
+    virtual void _Unknown_017(void) = 0;
+    virtual void _Unknown_018(void) = 0;
+    virtual void _Unknown_019(void) = 0;
+    virtual void _Unknown_020(void) = 0;
+    virtual void _Unknown_021(void) = 0;
+    virtual void _Unknown_022(void) = 0;
+    virtual void _Unknown_023(void) = 0;
+    virtual void _Unknown_024(void) = 0;
+    virtual void _Unknown_025(void) = 0;
+    virtual void _Unknown_026(void) = 0;
+    virtual void _Unknown_027(void) = 0;
+    virtual void _Unknown_028(void) = 0;
+    virtual void _Unknown_029(void) = 0;
+    virtual void _Unknown_030(void) = 0;
+    virtual void _Unknown_031(void) = 0;
+    virtual void _Unknown_032(void) = 0;
+    virtual void _Unknown_033(void) = 0;
+    // Search the engine2.dll for "Demo %s finished", then find the 6310 byte offset checked in the EOF path.
+    // CDemoPlayer vtable slot 34 sets that flag, which prevents returning to the menu.
+    //
+    // LABEL_247:
+    // if (LoggingSystem_IsChannelEnabled(dword_1807377F0, 2)) {
+    //     if (*(pDemoPlayer + 40))
+    //         v6 = *(pDemoPlayer + 40);
+    //     LoggingSystem_Log(dword_1807377F0, 2, "Demo %s finished\n", v6);
+    // }
+    // if (!*(pDemoPlayer + 6310)) { <-- setPauseAtEnd sets this offset
+    //     (*(*g_pHostStateMgr001 + 96LL))(g_pHostStateMgr001, 0);
+    //     return 0;
+    // }
+    virtual void SetPauseAtEnd(IDemoFile* This, bool b) = 0; //:034
 
     // ...
 };
