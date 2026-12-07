@@ -4,8 +4,8 @@
 //
 //=============================================================================//
 
-#ifndef IHANDLEENTITY_H
-#define IHANDLEENTITY_H
+#ifndef SOURCESDK_GARRYSMOD_IHANDLEENTITY_H
+#define SOURCESDK_GARRYSMOD_IHANDLEENTITY_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -24,4 +24,4 @@ public:
 };
 
 
-#endif // IHANDLEENTITY_H
+#endif // SOURCESDK_GARRYSMOD_IHANDLEENTITY_H

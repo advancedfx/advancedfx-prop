@@ -540,7 +540,7 @@ SOURCESDK_FORCEINLINE_CVAR int ConVarRef::GetInt( void ) const
 //-----------------------------------------------------------------------------
 SOURCESDK_FORCEINLINE_CVAR const char *ConVarRef::GetString( void ) const 
 {
-	Assert( !IsFlagSet( SOURECESDK_CSS_FCVAR_NEVER_AS_STRING ) );
+	Assert( !IsFlagSet( SOURCESDK_CSS_FCVAR_NEVER_AS_STRING ) );
 	return m_pConVarState->m_pszString;
 }
 

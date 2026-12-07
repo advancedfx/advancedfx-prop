@@ -4,8 +4,8 @@
 //
 //=============================================================================//
 
-#ifndef BASEHANDLE_H
-#define BASEHANDLE_H
+#ifndef SOURCESDK_GARRYSMOD_BASEHANDLE_H
+#define SOURCESDK_GARRYSMOD_BASEHANDLE_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -64,8 +64,8 @@ public:
 
 
 protected:
-	// The low NUM_SERIAL_BITS hold the index. If this value is less than MAX_EDICTS, then the entity is networkable.
-	// The high NUM_SERIAL_NUM_BITS bits are the serial number.
+	// The low NUM_SERIAL_BITS hold the index. If this value is less than SOURCESDK_GARRYSMOD_MAX_EDICTS, then the entity is networkable.
+	// The high SOURCESDK_GARRYSMOD_NUM_SERIAL_NUM_BITS bits are the serial number.
 	unsigned long	m_Index;
 };
 
@@ -75,7 +75,7 @@ protected:
 
 inline CBaseHandle::CBaseHandle()
 {
-	m_Index = INVALID_EHANDLE_INDEX;
+	m_Index = SOURCESDK_GARRYSMOD_INVALID_EHANDLE_INDEX;
 }
 
 inline CBaseHandle::CBaseHandle( const CBaseHandle &other )
@@ -95,30 +95,30 @@ inline CBaseHandle::CBaseHandle( int iEntry, int iSerialNumber )
 
 inline void CBaseHandle::Init( int iEntry, int iSerialNumber )
 {
-	Assert( iEntry >= 0 && iEntry < NUM_ENT_ENTRIES );
-	Assert( iSerialNumber >= 0 && iSerialNumber < (1 << NUM_SERIAL_NUM_BITS) );
+	Assert( iEntry >= 0 && iEntry < SOURCESDK_GARRYSMOD_NUM_ENT_ENTRIES );
+	Assert( iSerialNumber >= 0 && iSerialNumber < (1 << SOURCESDK_GARRYSMOD_NUM_SERIAL_NUM_BITS) );
 
-	m_Index = iEntry | (iSerialNumber << NUM_ENT_ENTRY_BITS);
+	m_Index = iEntry | (iSerialNumber << SOURCESDK_GARRYSMOD_NUM_ENT_ENTRY_BITS);
 }
 
 inline void CBaseHandle::Term()
 {
-	m_Index = INVALID_EHANDLE_INDEX;
+	m_Index = SOURCESDK_GARRYSMOD_INVALID_EHANDLE_INDEX;
 }
 
 inline bool CBaseHandle::IsValid() const
 {
-	return m_Index != INVALID_EHANDLE_INDEX;
+	return m_Index != SOURCESDK_GARRYSMOD_INVALID_EHANDLE_INDEX;
 }
 
 inline int CBaseHandle::GetEntryIndex() const
 {
-	return m_Index & ENT_ENTRY_MASK;
+	return m_Index & SOURCESDK_GARRYSMOD_ENT_ENTRY_MASK;
 }
 
 inline int CBaseHandle::GetSerialNumber() const
 {
-	return m_Index >> NUM_ENT_ENTRY_BITS;
+	return m_Index >> SOURCESDK_GARRYSMOD_NUM_ENT_ENTRY_BITS;
 }
 
 inline int CBaseHandle::ToInt() const
@@ -153,7 +153,7 @@ inline bool CBaseHandle::operator <( const CBaseHandle &other ) const
 
 inline bool CBaseHandle::operator <( const IHandleEntity *pEntity ) const
 {
-	unsigned long otherIndex = (pEntity) ? pEntity->GetRefEHandle().m_Index : INVALID_EHANDLE_INDEX;
+	unsigned long otherIndex = (pEntity) ? pEntity->GetRefEHandle().m_Index : SOURCESDK_GARRYSMOD_INVALID_EHANDLE_INDEX;
 	return m_Index < otherIndex;
 }
 
@@ -170,11 +170,11 @@ inline const CBaseHandle& CBaseHandle::Set( const IHandleEntity *pEntity )
 	}
 	else
 	{
-		m_Index = INVALID_EHANDLE_INDEX;
+		m_Index = SOURCESDK_GARRYSMOD_INVALID_EHANDLE_INDEX;
 	}
 	
 	return *this;
 }
 
 
-#endif // BASEHANDLE_H
+#endif // SOURCESDK_GARRYSMOD_BASEHANDLE_H

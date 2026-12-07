@@ -6,8 +6,8 @@
 //
 //=============================================================================//
 
-#ifndef ISHADOWMGR_H
-#define ISHADOWMGR_H
+#ifndef SOURCESDK_GARRYSMOD_ISHADOWMGR_H
+#define SOURCESDK_GARRYSMOD_ISHADOWMGR_H
 
 #ifdef _WIN32
 #pragma once
@@ -31,7 +31,7 @@ class IClientRenderable;
 class ITexture;
 
 // change this when the new version is incompatable with the old
-#define ENGINE_SHADOWMGR_INTERFACE_VERSION	"VEngineShadowMgr002"
+#define SOURCESDK_GARRYSMOD_ENGINE_SHADOWMGR_INTERFACE_VERSION	"VEngineShadowMgr002"
 
 
 //-----------------------------------------------------------------------------
@@ -45,7 +45,7 @@ enum ShadowFlags_t
 	SHADOW_FLAGS_LAST_FLAG				= SHADOW_FLAGS_SHADOW
 };
 
-#define SHADOW_FLAGS_PROJECTED_TEXTURE_TYPE_MASK ( SHADOW_FLAGS_FLASHLIGHT | SHADOW_FLAGS_SHADOW )
+#define SOURCESDK_GARRYSMOD_SHADOW_FLAGS_PROJECTED_TEXTURE_TYPE_MASK ( SHADOW_FLAGS_FLASHLIGHT | SHADOW_FLAGS_SHADOW )
 
 
 //-----------------------------------------------------------------------------

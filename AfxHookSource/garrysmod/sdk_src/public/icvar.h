@@ -43,7 +43,7 @@ public:
 //-----------------------------------------------------------------------------
 // Purpose: Applications can implement this to modify behavior in ICvar
 //-----------------------------------------------------------------------------
-#define CVAR_QUERY_INTERFACE_VERSION "VCvarQuery001"
+#define SOURCESDK_GARRYSMOD_CVAR_QUERY_INTERFACE_VERSION "VCvarQuery001"
 SOURCESDK_abstract_class ICvarQuery : public IAppSystem
 {
 public:
@@ -107,7 +107,7 @@ public:
 #endif
 };
 
-#define CVAR_INTERFACE_VERSION "VEngineCvar004"
+#define SOURCESDK_GARRYSMOD_CVAR_INTERFACE_VERSION "VEngineCvar004"
 
 
 //-----------------------------------------------------------------------------

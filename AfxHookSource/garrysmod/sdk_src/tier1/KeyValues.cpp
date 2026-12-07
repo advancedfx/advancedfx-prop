@@ -44,11 +44,11 @@ void KVStringDelete(void* pMem)
 
 static const char * s_LastFileLoadingFrom = "unknown"; // just needed for error messages
 
-#define KEYVALUES_TOKEN_SIZE	1024
-static char s_pTokenBuf[KEYVALUES_TOKEN_SIZE];
+#define SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE	1024
+static char s_pTokenBuf[SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE];
 
 
-#define INTERNALWRITE( pData, len ) InternalWrite( filesystem, f, pBuf, pData, len )
+#define SOURCESDK_GARRYSMOD_INTERNALWRITE( pData, len ) InternalWrite( filesystem, f, pBuf, pData, len )
 
 
 // a simple class to keep track of a stack of valid parsed symbols
@@ -97,7 +97,7 @@ public:
 		Warning( "KeyValues Error: %s in file %s\n", pError, m_pFilename );
 		for ( int i = 0; i < m_maxErrorIndex; i++ )
 		{
-			if ( m_errorStack[i] != INVALID_KEY_SYMBOL )
+			if ( m_errorStack[i] != SOURCESDK_GARRYSMOD_INVALID_KEY_SYMBOL )
 			{
 				if ( i < m_errorIndex )
 				{
@@ -202,13 +202,13 @@ public:
 
 static CLeakTrack track;
 
-#define TRACK_KV_ADD( ptr, name )	track.AddKv( ptr, name )
-#define TRACK_KV_REMOVE( ptr )		track.RemoveKv( ptr )
+#define SOURCESDK_GARRYSMOD_TRACK_KV_ADD( ptr, name )	track.AddKv( ptr, name )
+#define SOURCESDK_GARRYSMOD_TRACK_KV_REMOVE( ptr )		track.RemoveKv( ptr )
 
 #else
 
-#define TRACK_KV_ADD( ptr, name ) 
-#define TRACK_KV_REMOVE( ptr )	
+#define SOURCESDK_GARRYSMOD_TRACK_KV_ADD( ptr, name ) 
+#define SOURCESDK_GARRYSMOD_TRACK_KV_REMOVE( ptr )	
 
 #endif
 
@@ -217,7 +217,7 @@ static CLeakTrack track;
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName ( setName );
@@ -228,7 +228,7 @@ KeyValues::KeyValues( const char *setName )
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName, const char *firstKey, const char *firstValue )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName( setName );
@@ -240,7 +240,7 @@ KeyValues::KeyValues( const char *setName, const char *firstKey, const char *fir
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName, const char *firstKey, const wchar_t *firstValue )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName( setName );
@@ -252,7 +252,7 @@ KeyValues::KeyValues( const char *setName, const char *firstKey, const wchar_t *
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName, const char *firstKey, int firstValue )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName( setName );
@@ -264,7 +264,7 @@ KeyValues::KeyValues( const char *setName, const char *firstKey, int firstValue 
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName, const char *firstKey, const char *firstValue, const char *secondKey, const char *secondValue )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName( setName );
@@ -277,7 +277,7 @@ KeyValues::KeyValues( const char *setName, const char *firstKey, const char *fir
 //-----------------------------------------------------------------------------
 KeyValues::KeyValues( const char *setName, const char *firstKey, int firstValue, const char *secondKey, int secondValue )
 {
-	TRACK_KV_ADD( this, setName );
+	SOURCESDK_GARRYSMOD_TRACK_KV_ADD( this, setName );
 
 	Init();
 	SetName( setName );
@@ -290,7 +290,7 @@ KeyValues::KeyValues( const char *setName, const char *firstKey, int firstValue,
 //-----------------------------------------------------------------------------
 void KeyValues::Init()
 {
-	m_iKeyName = INVALID_KEY_SYMBOL;
+	m_iKeyName = SOURCESDK_GARRYSMOD_INVALID_KEY_SYMBOL;
 	m_iDataType = TYPE_NONE;
 
 	m_pSub = NULL;
@@ -312,7 +312,7 @@ void KeyValues::Init()
 //-----------------------------------------------------------------------------
 KeyValues::~KeyValues()
 {
-	TRACK_KV_REMOVE( this );
+	SOURCESDK_GARRYSMOD_TRACK_KV_REMOVE( this );
 
 	RemoveEverything();
 }
@@ -416,7 +416,7 @@ const char *KeyValues::ReadToken( CUtlBuffer &buf, bool &wasQuoted, bool &wasCon
 	{
 		wasQuoted = true;
 		buf.GetDelimitedString( m_bHasEscapeSequences ? GetCStringCharConversion() : GetNoEscCharConversion(), 
-			s_pTokenBuf, KEYVALUES_TOKEN_SIZE );
+			s_pTokenBuf, SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE );
 		return s_pTokenBuf;
 	}
 
@@ -455,7 +455,7 @@ const char *KeyValues::ReadToken( CUtlBuffer &buf, bool &wasQuoted, bool &wasCon
 		if ( isspace(*c) )
 			break;
 
-		if (nCount < (KEYVALUES_TOKEN_SIZE-1) )
+		if (nCount < (SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE-1) )
 		{
 			s_pTokenBuf[nCount++] = *c;	// add char to buffer
 		}
@@ -552,7 +552,7 @@ void KeyValues::WriteIndents( IBaseFileSystem *filesystem, FileHandle_t f, CUtlB
 {
 	for ( int i = 0; i < indentLevel; i++ )
 	{
-		INTERNALWRITE( "\t", 1 );
+		SOURCESDK_GARRYSMOD_INTERNALWRITE( "\t", 1 );
 	}
 }
 
@@ -582,7 +582,7 @@ void KeyValues::WriteConvertedString( IBaseFileSystem *filesystem, FileHandle_t 
 		j++;
 	}		
 
-	INTERNALWRITE(convertedString, strlen(convertedString));
+	SOURCESDK_GARRYSMOD_INTERNALWRITE(convertedString, strlen(convertedString));
 }
 
 
@@ -608,11 +608,11 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 {
 	// write header
 	WriteIndents( filesystem, f, pBuf, indentLevel );
-	INTERNALWRITE("\"", 1);
+	SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
 	WriteConvertedString(filesystem, f, pBuf, GetName());	
-	INTERNALWRITE("\"\n", 2);
+	SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 	WriteIndents( filesystem, f, pBuf, indentLevel );
-	INTERNALWRITE("{\n", 2);
+	SOURCESDK_GARRYSMOD_INTERNALWRITE("{\n", 2);
 
 	// loop through all our keys writing them to disk
 	for ( KeyValues *dat = m_pSub; dat != NULL; dat = dat->m_pPeer )
@@ -632,13 +632,13 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 					if (dat->m_sValue && *(dat->m_sValue))
 					{
 						WriteIndents(filesystem, f, pBuf, indentLevel + 1);
-						INTERNALWRITE("\"", 1);
+						SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
 						WriteConvertedString(filesystem, f, pBuf, dat->GetName());	
-						INTERNALWRITE("\"\t\t\"", 4);
+						SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\t\t\"", 4);
 
 						WriteConvertedString(filesystem, f, pBuf, dat->m_sValue);	
 
-						INTERNALWRITE("\"\n", 2);
+						SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 					}
 					break;
 				}
@@ -647,20 +647,20 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 #ifdef _WIN32
 					if ( dat->m_wsValue )
 					{
-						static char buf[KEYVALUES_TOKEN_SIZE];
+						static char buf[SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE];
 						// make sure we have enough space
-						Assert(::WideCharToMultiByte(CP_UTF8, 0, dat->m_wsValue, -1, NULL, 0, NULL, NULL) < KEYVALUES_TOKEN_SIZE);
-						int result = ::WideCharToMultiByte(CP_UTF8, 0, dat->m_wsValue, -1, buf, KEYVALUES_TOKEN_SIZE, NULL, NULL);
+						Assert(::WideCharToMultiByte(CP_UTF8, 0, dat->m_wsValue, -1, NULL, 0, NULL, NULL) < SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE);
+						int result = ::WideCharToMultiByte(CP_UTF8, 0, dat->m_wsValue, -1, buf, SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE, NULL, NULL);
 						if (result)
 						{
 							WriteIndents(filesystem, f, pBuf, indentLevel + 1);
-							INTERNALWRITE("\"", 1);
-							INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
-							INTERNALWRITE("\"\t\t\"", 4);
+							SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
+							SOURCESDK_GARRYSMOD_INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
+							SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\t\t\"", 4);
 
 							WriteConvertedString(filesystem, f, pBuf, buf);
 
-							INTERNALWRITE("\"\n", 2);
+							SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 						}
 					}
 #endif
@@ -670,46 +670,46 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 			case TYPE_INT:
 				{
 					WriteIndents(filesystem, f, pBuf, indentLevel + 1);
-					INTERNALWRITE("\"", 1);
-					INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
-					INTERNALWRITE("\"\t\t\"", 4);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\t\t\"", 4);
 
 					char buf[32];
 					Q_snprintf(buf, sizeof( buf ), "%d", dat->m_iValue);
 
-					INTERNALWRITE(buf, Q_strlen(buf));
-					INTERNALWRITE("\"\n", 2);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(buf, Q_strlen(buf));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 					break;
 				}
 
 			case TYPE_UINT64:
 				{
 					WriteIndents(filesystem, f, pBuf, indentLevel + 1);
-					INTERNALWRITE("\"", 1);
-					INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
-					INTERNALWRITE("\"\t\t\"", 4);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\t\t\"", 4);
 
 					char buf[32];
 					// write "0x" + 16 char 0-padded hex encoded 64 bit value
 					Q_snprintf( buf, sizeof( buf ), "0x%016I64X", *( (uint64 *)dat->m_sValue ) );
 
-					INTERNALWRITE(buf, Q_strlen(buf));
-					INTERNALWRITE("\"\n", 2);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(buf, Q_strlen(buf));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 					break;
 				}
 
 			case TYPE_FLOAT:
 				{
 					WriteIndents(filesystem, f, pBuf, indentLevel + 1);
-					INTERNALWRITE("\"", 1);
-					INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
-					INTERNALWRITE("\"\t\t\"", 4);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"", 1);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(dat->GetName(), Q_strlen(dat->GetName()));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\t\t\"", 4);
 
 					char buf[48];
 					Q_snprintf(buf, sizeof( buf ), "%f", dat->m_flValue);
 
-					INTERNALWRITE(buf, Q_strlen(buf));
-					INTERNALWRITE("\"\n", 2);
+					SOURCESDK_GARRYSMOD_INTERNALWRITE(buf, Q_strlen(buf));
+					SOURCESDK_GARRYSMOD_INTERNALWRITE("\"\n", 2);
 					break;
 				}
 			case TYPE_COLOR:
@@ -724,7 +724,7 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 
 	// write tail
 	WriteIndents(filesystem, f, pBuf, indentLevel);
-	INTERNALWRITE("}\n", 2);
+	SOURCESDK_GARRYSMOD_INTERNALWRITE("}\n", 2);
 }
 */
 //-----------------------------------------------------------------------------
@@ -768,7 +768,7 @@ KeyValues *KeyValues::FindKey(const char *keyName, bool bCreate)
 
 	// lookup the symbol for the search string
 	HKeySymbol iSearchStr = KeyValuesSystem()->GetSymbolForString( searchStr, bCreate );
-	if ( iSearchStr == INVALID_KEY_SYMBOL )
+	if ( iSearchStr == SOURCESDK_GARRYSMOD_INVALID_KEY_SYMBOL )
 	{
 		// not found, couldn't possibly be in key value list
 		return NULL;
@@ -2026,7 +2026,7 @@ void KeyValues::RecursiveLoadFromBuffer( char const *resourceName, CUtlBuffer &b
 	bool wasQuoted;
 	bool wasConditional;
 	// keep this out of the stack until a key is parsed
-	CKeyErrorContext errorKey( INVALID_KEY_SYMBOL );
+	CKeyErrorContext errorKey( SOURCESDK_GARRYSMOD_INVALID_KEY_SYMBOL );
 	while ( 1 )
 	{
 		bool bAccepted = true;
@@ -2081,7 +2081,7 @@ void KeyValues::RecursiveLoadFromBuffer( char const *resourceName, CUtlBuffer &b
 		if ( *value == '{' && !wasQuoted )
 		{
 			// this isn't a key, it's a section
-			errorKey.Reset( INVALID_KEY_SYMBOL );
+			errorKey.Reset( SOURCESDK_GARRYSMOD_INVALID_KEY_SYMBOL );
 			// sub value list
 			dat->RecursiveLoadFromBuffer( resourceName, buf );
 		}
@@ -2276,7 +2276,7 @@ bool KeyValues::ReadAsBinary( CUtlBuffer &buffer )
 	RemoveEverything(); // remove current content
 	Init();	// reset
 	
-	char		token[KEYVALUES_TOKEN_SIZE];
+	char		token[SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE];
 	KeyValues	*dat = this;
 	types_t		type = (types_t)buffer.GetUnsignedChar();
 	
@@ -2288,8 +2288,8 @@ bool KeyValues::ReadAsBinary( CUtlBuffer &buffer )
 
 		dat->m_iDataType = type;
 
-		buffer.GetString( token, KEYVALUES_TOKEN_SIZE-1 );
-		token[KEYVALUES_TOKEN_SIZE-1] = 0;
+		buffer.GetString( token, SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE-1 );
+		token[SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE-1] = 0;
 
 		dat->SetName( token );
 		
@@ -2303,8 +2303,8 @@ bool KeyValues::ReadAsBinary( CUtlBuffer &buffer )
 			}
 		case TYPE_STRING:
 			{
-				buffer.GetString( token, KEYVALUES_TOKEN_SIZE-1 );
-				token[KEYVALUES_TOKEN_SIZE-1] = 0;
+				buffer.GetString( token, SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE-1 );
+				token[SOURCESDK_GARRYSMOD_KEYVALUES_TOKEN_SIZE-1] = 0;
 
 				int len = Q_strlen( token );
 				dat->m_sValue = KVStringAlloc<char>(len + 1);

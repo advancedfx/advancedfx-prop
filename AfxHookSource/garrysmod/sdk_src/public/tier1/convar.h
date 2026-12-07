@@ -84,13 +84,13 @@ void ConVar_PublishToVXConsole();
 typedef void ( *FnCommandCallbackV1_t )( void );
 typedef void ( *FnCommandCallback_t )( const CCommand &command );
 
-#define COMMAND_COMPLETION_MAXITEMS		64
-#define COMMAND_COMPLETION_ITEM_LENGTH	64
+#define SOURCESDK_GARRYSMOD_COMMAND_COMPLETION_MAXITEMS		64
+#define SOURCESDK_GARRYSMOD_COMMAND_COMPLETION_ITEM_LENGTH	64
 
 //-----------------------------------------------------------------------------
-// Returns 0 to COMMAND_COMPLETION_MAXITEMS worth of completion strings
+// Returns 0 to SOURCESDK_GARRYSMOD_COMMAND_COMPLETION_MAXITEMS worth of completion strings
 //-----------------------------------------------------------------------------
-typedef int  ( *FnCommandCompletionCallback )( const char *partial, char commands[ COMMAND_COMPLETION_MAXITEMS ][ COMMAND_COMPLETION_ITEM_LENGTH ] );
+typedef int  ( *FnCommandCompletionCallback )( const char *partial, char commands[ SOURCESDK_GARRYSMOD_COMMAND_COMPLETION_MAXITEMS ][ SOURCESDK_GARRYSMOD_COMMAND_COMPLETION_ITEM_LENGTH ] );
 
 
 //-----------------------------------------------------------------------------
@@ -370,10 +370,10 @@ public:
 	void InstallChangeCallback( FnChangeCallback_t callback );
 
 	// Retrieve value
-	FORCEINLINE_CVAR float			GetFloat( void ) const;
-	FORCEINLINE_CVAR int			GetInt( void ) const;
-	FORCEINLINE_CVAR bool			GetBool() const {  return !!GetInt(); }
-	FORCEINLINE_CVAR char const	   *GetString( void ) const;
+	SOURCESDK_FORCEINLINE_CVAR float			GetFloat( void ) const;
+	SOURCESDK_FORCEINLINE_CVAR int			GetInt( void ) const;
+	SOURCESDK_FORCEINLINE_CVAR bool			GetBool() const {  return !!GetInt(); }
+	SOURCESDK_FORCEINLINE_CVAR char const	   *GetString( void ) const;
 
 	// Any function that allocates/frees memory needs to be virtual or else you'll have crashes
 	//  from alloc/free across dll/exe boundaries.
@@ -442,7 +442,7 @@ private:
 // Purpose: Return ConVar value as a float
 // Output : float
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR float ConVar::GetFloat( void ) const
+SOURCESDK_FORCEINLINE_CVAR float ConVar::GetFloat( void ) const
 {
 	return m_pParent->m_fValue;
 }
@@ -451,7 +451,7 @@ FORCEINLINE_CVAR float ConVar::GetFloat( void ) const
 // Purpose: Return ConVar value as an int
 // Output : int
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR int ConVar::GetInt( void ) const 
+SOURCESDK_FORCEINLINE_CVAR int ConVar::GetInt( void ) const 
 {
 	return m_pParent->m_nValue;
 }
@@ -461,9 +461,9 @@ FORCEINLINE_CVAR int ConVar::GetInt( void ) const
 // Purpose: Return ConVar value as a string, return "" for bogus string pointer, etc.
 // Output : const char *
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR const char *ConVar::GetString( void ) const 
+SOURCESDK_FORCEINLINE_CVAR const char *ConVar::GetString( void ) const 
 {
-	if ( m_nFlags & FCVAR_NEVER_AS_STRING )
+	if ( m_nFlags & SOURCESDK_GARRYSMOD_FCVAR_NEVER_AS_STRING )
 		return "FCVAR_NEVER_AS_STRING";
 
 	return ( m_pParent->m_pszString ) ? m_pParent->m_pszString : "";
@@ -510,17 +510,17 @@ private:
 //-----------------------------------------------------------------------------
 // Did we find an existing convar of that name?
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR bool ConVarRef::IsFlagSet( int nFlags ) const
+SOURCESDK_FORCEINLINE_CVAR bool ConVarRef::IsFlagSet( int nFlags ) const
 {
 	return ( m_pConVar->IsFlagSet( nFlags ) != 0 );
 }
 
-FORCEINLINE_CVAR IConVar *ConVarRef::GetLinkedConVar()
+SOURCESDK_FORCEINLINE_CVAR IConVar *ConVarRef::GetLinkedConVar()
 {
 	return m_pConVar;
 }
 
-FORCEINLINE_CVAR const char *ConVarRef::GetName() const
+SOURCESDK_FORCEINLINE_CVAR const char *ConVarRef::GetName() const
 {
 	return m_pConVar->GetName();
 }
@@ -529,7 +529,7 @@ FORCEINLINE_CVAR const char *ConVarRef::GetName() const
 //-----------------------------------------------------------------------------
 // Purpose: Return ConVar value as a float
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR float ConVarRef::GetFloat( void ) const
+SOURCESDK_FORCEINLINE_CVAR float ConVarRef::GetFloat( void ) const
 {
 	return m_pConVarState->m_fValue;
 }
@@ -537,7 +537,7 @@ FORCEINLINE_CVAR float ConVarRef::GetFloat( void ) const
 //-----------------------------------------------------------------------------
 // Purpose: Return ConVar value as an int
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR int ConVarRef::GetInt( void ) const 
+SOURCESDK_FORCEINLINE_CVAR int ConVarRef::GetInt( void ) const 
 {
 	return m_pConVarState->m_nValue;
 }
@@ -545,34 +545,34 @@ FORCEINLINE_CVAR int ConVarRef::GetInt( void ) const
 //-----------------------------------------------------------------------------
 // Purpose: Return ConVar value as a string, return "" for bogus string pointer, etc.
 //-----------------------------------------------------------------------------
-FORCEINLINE_CVAR const char *ConVarRef::GetString( void ) const 
+SOURCESDK_FORCEINLINE_CVAR const char *ConVarRef::GetString( void ) const 
 {
-	Assert( !IsFlagSet( FCVAR_NEVER_AS_STRING ) );
+	Assert( !IsFlagSet( SOURCESDK_GARRYSMOD_FCVAR_NEVER_AS_STRING ) );
 	return m_pConVarState->m_pszString;
 }
 
 
-FORCEINLINE_CVAR void ConVarRef::SetValue( const char *pValue )
+SOURCESDK_FORCEINLINE_CVAR void ConVarRef::SetValue( const char *pValue )
 {
 	m_pConVar->SetValue( pValue );
 }
 
-FORCEINLINE_CVAR void ConVarRef::SetValue( float flValue )
+SOURCESDK_FORCEINLINE_CVAR void ConVarRef::SetValue( float flValue )
 {
 	m_pConVar->SetValue( flValue );
 }
 
-FORCEINLINE_CVAR void ConVarRef::SetValue( int nValue )
+SOURCESDK_FORCEINLINE_CVAR void ConVarRef::SetValue( int nValue )
 {
 	m_pConVar->SetValue( nValue );
 }
 
-FORCEINLINE_CVAR void ConVarRef::SetValue( bool bValue )
+SOURCESDK_FORCEINLINE_CVAR void ConVarRef::SetValue( bool bValue )
 {
 	m_pConVar->SetValue( bValue ? 1 : 0 );
 }
 
-FORCEINLINE_CVAR const char *ConVarRef::GetDefault() const
+SOURCESDK_FORCEINLINE_CVAR const char *ConVarRef::GetDefault() const
 {
 	return m_pConVarState->m_pszDefaultValue;
 }
@@ -651,32 +651,32 @@ private:
 //-----------------------------------------------------------------------------
 // Purpose: Utility macros to quicky generate a simple console command
 //-----------------------------------------------------------------------------
-#define CON_COMMAND( name, description ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND( name, description ) \
    static void name( const CCommand &args ); \
    static ConCommand name##_command( #name, name, description ); \
    static void name( const CCommand &args )
 
-#define CON_COMMAND_F( name, description, flags ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND_F( name, description, flags ) \
    static void name( const CCommand &args ); \
    static ConCommand name##_command( #name, name, description, flags ); \
    static void name( const CCommand &args )
 
-#define CON_COMMAND_F_COMPLETION( name, description, flags, completion ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND_F_COMPLETION( name, description, flags, completion ) \
 	static void name( const CCommand &args ); \
 	static ConCommand name##_command( #name, name, description, flags, completion ); \
 	static void name( const CCommand &args )
 
-#define CON_COMMAND_EXTERN( name, _funcname, description ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND_EXTERN( name, _funcname, description ) \
 	void _funcname( const CCommand &args ); \
 	static ConCommand name##_command( #name, _funcname, description ); \
 	void _funcname( const CCommand &args )
 
-#define CON_COMMAND_EXTERN_F( name, _funcname, description, flags ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND_EXTERN_F( name, _funcname, description, flags ) \
 	void _funcname( const CCommand &args ); \
 	static ConCommand name##_command( #name, _funcname, description, flags ); \
 	void _funcname( const CCommand &args )
 
-#define CON_COMMAND_MEMBER_F( _thisclass, name, _funcname, description, flags ) \
+#define SOURCESDK_GARRYSMOD_CON_COMMAND_MEMBER_F( _thisclass, name, _funcname, description, flags ) \
 	void _funcname( const CCommand &args );						\
 	friend class CCommandMemberInitializer_##_funcname;			\
 	class CCommandMemberInitializer_##_funcname					\

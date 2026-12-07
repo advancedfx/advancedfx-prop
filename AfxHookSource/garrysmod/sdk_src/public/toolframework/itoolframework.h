@@ -267,7 +267,7 @@ public:  // general framework hooks
 extern IToolFrameworkInternal *toolframework;
 
 // Exposed to launcher to automatically add AppSystemGroup hooks
-#define VTOOLFRAMEWORK_INTERFACE_VERSION  "VTOOLFRAMEWORKVERSION002"
+#define SOURCESDK_GARRYSMOD_VTOOLFRAMEWORK_INTERFACE_VERSION  "VTOOLFRAMEWORKVERSION002"
 */
 
 	} // namespace GARRYSMOD {

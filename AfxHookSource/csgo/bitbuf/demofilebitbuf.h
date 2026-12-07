@@ -24,8 +24,8 @@
 
 // Taken from https://github.com/ValveSoftware/csgo-demoinfo and modified.
 
-#ifndef SOURESDK_CSGO_DEMOFILEBITBUF_H
-#define SOURESDK_CSGO_DEMOFILEBITBUF_H
+#ifndef SOURCESDK_CSGO_DEMOFILEBITBUF_H
+#define SOURCESDK_CSGO_DEMOFILEBITBUF_H
 
 #include "../../SourceSdkShared.h"
 

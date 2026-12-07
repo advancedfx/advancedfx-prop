@@ -4,8 +4,8 @@
 //
 //=============================================================================
 
-#ifndef ITOOLENTITY_H
-#define ITOOLENTITY_H
+#ifndef SOURCESDK_GARRYSMOD_ITOOLENTITY_H
+#define SOURCESDK_GARRYSMOD_ITOOLENTITY_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -224,9 +224,9 @@ public:
 
 typedef IServerTools IServerTools001;
 
-#define VSERVERTOOLS_INTERFACE_VERSION_1	"VSERVERTOOLS001"
-#define VSERVERTOOLS_INTERFACE_VERSION		"VSERVERTOOLS002"
-#define VSERVERTOOLS_INTERFACE_VERSION_INT	2
+#define SOURCESDK_GARRYSMOD_VSERVERTOOLS_INTERFACE_VERSION_1	"VSERVERTOOLS001"
+#define SOURCESDK_GARRYSMOD_VSERVERTOOLS_INTERFACE_VERSION		"VSERVERTOOLS002"
+#define SOURCESDK_GARRYSMOD_VSERVERTOOLS_INTERFACE_VERSION_INT	2
 
 //-----------------------------------------------------------------------------
 // Purpose: Client side tool interace (right now just handles IClientRenderables).
@@ -246,10 +246,10 @@ public:
 	virtual void				ReloadSceneFromDisk( int entindex ) = 0;
 };
 
-#define VSERVERCHOREOTOOLS_INTERFACE_VERSION "VSERVERCHOREOTOOLS001"
+#define SOURCESDK_GARRYSMOD_VSERVERCHOREOTOOLS_INTERFACE_VERSION "VSERVERCHOREOTOOLS001"
 */
 
 } // namespace GARRYSMOD {
 } // namespace SOURCESDK {
 
-#endif // ITOOLENTITY_H
+#endif // SOURCESDK_GARRYSMOD_ITOOLENTITY_H

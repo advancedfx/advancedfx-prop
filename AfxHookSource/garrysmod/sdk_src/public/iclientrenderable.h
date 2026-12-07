@@ -5,8 +5,8 @@
 // $NoKeywords: $
 //===========================================================================//
 
-#ifndef ICLIENTRENDERABLE_H
-#define ICLIENTRENDERABLE_H
+#ifndef SOURCESDK_GARRYSMOD_ICLIENTRENDERABLE_H
+#define SOURCESDK_GARRYSMOD_ICLIENTRENDERABLE_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -278,4 +278,4 @@ public:
 */
 } // namespace GARRYSMOD {
 } // namespace SOURCESDK {
-#endif // ICLIENTRENDERABLE_H
+#endif // SOURCESDK_GARRYSMOD_ICLIENTRENDERABLE_H

@@ -309,9 +309,9 @@ enum KeyValuesUnpackDestinationTypes_t
 	UNPACK_TYPE_TWO_FLOATS,		 // dest is an array of 2 floats. source is a string like "1 2"
 };
 
-#define UNPACK_FIXED( kname, kdefault, dtype, ofs ) { kname, kdefault, dtype, ofs, 0 }
-#define UNPACK_VARIABLE( kname, kdefault, dtype, ofs, sz ) { kname, kdefault, dtype, ofs, sz }
-#define UNPACK_END_MARKER { NULL, NULL, UNPACK_TYPE_FLOAT, 0 }
+#define SOURCESDK_GARRYSMOD_UNPACK_FIXED( kname, kdefault, dtype, ofs ) { kname, kdefault, dtype, ofs, 0 }
+#define SOURCESDK_GARRYSMOD_UNPACK_VARIABLE( kname, kdefault, dtype, ofs, sz ) { kname, kdefault, dtype, ofs, sz }
+#define SOURCESDK_GARRYSMOD_UNPACK_END_MARKER { NULL, NULL, UNPACK_TYPE_FLOAT, 0 }
 
 struct KeyValuesUnpackStructure
 {
