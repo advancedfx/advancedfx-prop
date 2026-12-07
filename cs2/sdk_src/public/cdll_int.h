@@ -69,7 +69,7 @@ public:
     //     (*(*g_pHostStateMgr001 + 96LL))(g_pHostStateMgr001, 0);
     //     return 0;
     // }
-    virtual void SetPauseAtEnd(IDemoFile* This, bool b) = 0; //:034
+    virtual void SetPauseAtEnd(bool bValue) = 0; //:034
 
     // ...
 };
