@@ -42,6 +42,11 @@ public:
 	virtual void CommandCallback(void * _unknown1_rdx_ptr, CCommand * pArgs) = 0;
 };
 
+class ICommandCompletionCallback {
+public:
+	virtual int CommandCompletionCallback(const CCommand * pPartial, CUtlVector<CUtlString> * pOut) = 0;
+};
+
 
 //-----------------------------------------------------------------------------
 // Purpose: Internal structure of ConVar objects
@@ -108,11 +113,17 @@ struct Cvar_s {
 // size: 8*8 Bytes
 class CCmd {
 public:
-	CCmd(const char * pszName, const char * pszHelpString, int64 nFlags, ICommandCallback * pCommandCallback) {
+	CCmd(const char * pszName, const char * pszHelpString, int64 nFlags, ICommandCallback * pCommandCallback, ICommandCompletionCallback * pCompletionCallback = nullptr) {
 		m_pszName = pszName;
 		m_pszHelpString = pszHelpString;
 		m_nFlags = nFlags;
 		m_pCommandCallback = pCommandCallback;
+		SetCompletionCallback(pCompletionCallback);
+	}
+
+	void SetCompletionCallback(ICommandCompletionCallback * pCompletionCallback) {
+		m_pCompletionCallback = pCompletionCallback;
+		m_CompletionCallbackFlags = pCompletionCallback ? 0x01 : 0;
 	}
 
 	const char * GetName() const {
@@ -141,8 +152,8 @@ private:
 	int64							m_nFlags;
 	void * m_pCommandCallback;
 	size_t _unknown_32 = 0x0101; // this indicates that we are using the interface version and not a flat callback I guess.
-	size_t _unknown_40 = 0;
-	size_t _unknown_48 = 0x01;
+	ICommandCompletionCallback * m_pCompletionCallback = nullptr;
+	size_t m_CompletionCallbackFlags = 0;
 	CvarIterator m_NextCommand;
 };
 

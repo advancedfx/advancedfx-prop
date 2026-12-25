@@ -13,18 +13,33 @@ HMODULE GetTier0DllHandle() {
 }
 
 int UtlMemory_CalcNewAllocationCount( int nAllocationCount, int nGrowSize, int nNewSize, int nBytesItem ) {
-    static int (* pFn)(int,int,int,int) = (int(*)(int,int,int,int)) GetProcAddress(GetTier0DllHandle(),"UtlMemory_CalcNewAllocationCount");
+    static int (* pFn)(int,int,int,int) = []() {
+        HMODULE h = GetTier0DllHandle();
+        auto fn = (int(*)(int,int,int,int)) GetProcAddress(h, "UtlVectorMemory_CalcNewAllocationCount");
+        if (!fn) fn = (int(*)(int,int,int,int)) GetProcAddress(h, "UtlMemory_CalcNewAllocationCount");
+        return fn;
+    }();
     if(pFn) return pFn(nAllocationCount,nGrowSize,nNewSize,nBytesItem);
-    return 0;
+    return nNewSize;
 }
 void*	UtlMemory_Alloc( void* pMem, bool bRealloc, int nNewSize, int nOldSize ) {
-    static void* (* pFn)(void* ,bool,int,int) = (void*(*)(void*,bool,int,int)) GetProcAddress(GetTier0DllHandle(),"UtlMemory_Alloc");
-    if(pFn) return pFn(pMem,bRealloc,nNewSize,nOldSize);
+    static void* (* pFn)(void*,bool,size_t,size_t) = []() {
+        HMODULE h = GetTier0DllHandle();
+        auto fn = (void*(*)(void*,bool,size_t,size_t)) GetProcAddress(h, "UtlVectorMemory_Alloc");
+        if (!fn) fn = (void*(*)(void*,bool,size_t,size_t)) GetProcAddress(h, "UtlMemory_Alloc");
+        return fn;
+    }();
+    if(pFn) return pFn(pMem,bRealloc,(size_t)nNewSize,(size_t)nOldSize);
     return nullptr;
 
 }
 void UtlMemory_FailedAllocation( int nTotalElements, int nNewElements ) {
-    static void (* pFn)(int,int) = (void (*)(int,int)) GetProcAddress(GetTier0DllHandle(),"UtlMemory_FailedAllocation");
+    static void (* pFn)(int,int) = []() {
+        HMODULE h = GetTier0DllHandle();
+        auto fn = (void(*)(int,int)) GetProcAddress(h, "UtlVectorMemory_FailedAllocation");
+        if (!fn) fn = (void(*)(int,int)) GetProcAddress(h, "UtlMemory_FailedAllocation");
+        return fn;
+    }();
     if(pFn) return pFn(nTotalElements,nNewElements);
     return;
 }
