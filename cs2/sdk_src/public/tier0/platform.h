@@ -13,6 +13,8 @@
 #pragma once
 #endif
 
+#include <new>
+
 namespace SOURCESDK {
 namespace CS2 {
 
@@ -58,6 +60,12 @@ namespace CS2 {
 #define SOURCESDK_CS2_ALIGN128_POST
 #endif
 
+
+template <class T>
+inline T* Construct( T* pMemory )
+{
+	return ::new( pMemory ) T;
+}
 
 template <class T>
 inline T* CopyConstruct( T* pMemory, T const& src )
